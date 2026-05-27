@@ -56,87 +56,125 @@
   color: var(--text-secondary);
 }
 
-.intro a {
-  font-weight: 500;
-  color: var(--text-primary);
+.page {
+  width: min(1100px, 100%);
+  margin: 0 auto;
+  padding: 2rem 1rem 3rem;
+  display: grid;
+  gap: 1rem;
 }
 
-.ctas {
-  display: flex;
-  flex-direction: row;
-  width: 100%;
-  max-width: 440px;
-  gap: 16px;
-  font-size: 14px;
+.hero {
+  display: grid;
+  gap: 0.6rem;
 }
 
-.ctas a {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  height: 40px;
-  padding: 0 16px;
-  border-radius: 128px;
-  border: 1px solid transparent;
-  transition: 0.2s;
-  cursor: pointer;
+.kicker {
   width: fit-content;
-  font-weight: 500;
+  padding: 0.35rem 0.6rem;
+  border-radius: 99px;
+  background: #ffe8bf;
+  color: #4a3200;
+  font-size: 0.85rem;
+  font-weight: 700;
 }
 
-a.primary {
-  background: var(--text-primary);
-  color: var(--background);
-  gap: 8px;
+.hero h1 {
+  font-size: clamp(1.4rem, 3vw, 2rem);
+  line-height: 1.2;
 }
 
-a.secondary {
-  border-color: var(--button-secondary-border);
+.panel {
+  padding: 1rem;
+  border: 1px solid #ddd;
+  border-radius: 0.9rem;
+  background: #fff;
 }
 
-/* Enable hover only on non-touch devices */
-@media (hover: hover) and (pointer: fine) {
-  a.primary:hover {
-    background: var(--button-primary-hover);
-    border-color: transparent;
-  }
-
-  a.secondary:hover {
-    background: var(--button-secondary-hover);
-    border-color: transparent;
-  }
+.controlsGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.8rem;
 }
 
-@media (max-width: 600px) {
-  .main {
-    padding: 48px 24px;
-  }
-
-  .intro {
-    gap: 16px;
-  }
-
-  .intro h1 {
-    font-size: 32px;
-    line-height: 40px;
-    letter-spacing: -1.92px;
-  }
+.controlsGrid label {
+  display: grid;
+  gap: 0.35rem;
+  font-weight: 600;
 }
 
-@media (prefers-color-scheme: dark) {
-  .logo {
-    filter: invert();
+.controlsGrid select,
+.controlsGrid button {
+  height: 2.6rem;
+  border-radius: 0.55rem;
+  border: 1px solid #c5c5c5;
+  padding: 0 0.7rem;
+  font: inherit;
+}
+
+.controlsGrid button {
+  border: none;
+  background: #1768ff;
+  color: #fff;
+  font-weight: 700;
+  cursor: pointer;
+  align-self: end;
+}
+
+.controlsGrid button:disabled {
+  opacity: 0.7;
+  cursor: progress;
+}
+
+.mapWrapper {
+  border-radius: 0.9rem;
+  overflow: hidden;
+  border: 1px solid #ddd;
+}
+
+.cardsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 0.8rem;
+}
+
+.routeCard {
+  padding: 1rem;
+  border: 1px solid #ddd;
+  border-radius: 0.8rem;
+  background: #fff;
+  display: grid;
+  gap: 0.35rem;
+}
+
+.routeCard h2 {
+  font-size: 1.05rem;
+}
+
+.selected {
+  border-color: #1f8f4e;
+  box-shadow: 0 0 0 2px #d5f5e3;
+}
+
+.recommendation {
+  padding: 1rem;
+  border-radius: 0.9rem;
+  background: #eaf7ff;
+  border: 1px solid #c7e7ff;
+}
+
+.error {
+  margin-top: 0.8rem;
+  color: #a30d11;
+  font-weight: 700;
+}
+
+@media (max-width: 840px) {
+  .controlsGrid {
+    grid-template-columns: 1fr;
   }
 
-  .page {
-    --background: #000;
-    --foreground: #000;
-
-    --text-primary: #ededed;
-    --text-secondary: #999;
-
-    --button-primary-hover: #ccc;
-    --button-secondary-hover: #1a1a1a;
-    --button-secondary-border: #1a1a1a;
+  .controlsGrid button {
+    width: 100%;
   }
 }
